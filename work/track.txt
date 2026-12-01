@@ -1,0 +1,78 @@
+ONELIFE CATERING — WEBSITE IMPLEMENTATION TRACKER
+Project root: C:\Catering\
+Work folder: C:\Catering\work\
+Brand: OneLife Catering
+Reference: https://www.thecateringcompany.co/
+UI reference: https://github.com/radix-ui/primitives
+Theme: Premium pink glassmorphism
+
+1. PROJECT SETUP AND SAFETY
+[x] Confirm project root and work folder
+[x] Inspect Vite React + TypeScript starter
+[x] No npm install / node_modules changes
+[x] Frontend-only confirmed
+[x] No backend/API/auth
+
+2. BRAND AND CONTACT
+[x] Website name: OneLife Catering
+[x] Central business config created
+[x] Phone + WhatsApp centralised
+[x] Header/footer/quote/dock use config
+[x] No invented email/address/hours/social
+
+3. REFERENCE AND ORIGINALITY
+[x] Structural inspiration only
+[x] No copied text/images/claims
+
+4. RADIX UI
+[x] Radix not installed — used native accessible controls (details/summary, form elements)
+
+5. PINK GLASS DESIGN
+[x] Pink token system
+[x] Glass panels with fallback
+[x] Reduced motion
+[x] Focus-visible
+
+6. ROUTES
+[x] / Home
+[x] /about
+[x] /catering
+[x] /weddings
+[x] /corporate
+[x] /social-events
+[x] /menus
+[x] /gallery
+[x] /process
+[x] /faqs
+[x] /contact
+[x] /request-quote
+[x] /privacy
+[x] /terms
+[x] 404
+
+7. MOBILE DOCK (exact order)
+[x] Quote → Call → Home (centered) → Catering → WhatsApp
+[x] SVG icons + labels
+[x] Safe-area, hidden ≥768px
+
+8. QUOTE WIZARD
+[x] Multi-step (event, needs, contact, review)
+[x] WhatsApp handoff with encodeURIComponent
+[x] No fake success / no backend
+
+9. SEO / A11Y
+[x] Unique titles, meta description
+[x] Skip link, semantic HTML
+[x] Keyboard / focus
+
+10. OWNER ITEMS (still open)
+[ ] Email, address, hours, social
+[ ] Actual menus / packages / prices
+[ ] Service areas
+[ ] Team / story / photos
+[ ] Real gallery images
+[ ] Dietary procedures
+[ ] Legal final review
+[ ] Testimonials permissions
+
+END OF TRACKER

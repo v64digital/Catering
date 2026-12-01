@@ -1,0 +1,728 @@
+﻿ONELIFE CATERING â€” COMPLETE WEBSITE BUILD PROMPT
+Version 1.0 | Project root: C:\Catering\ | Work folder: C:\Catering\work\
+Reference: https://www.thecateringcompany.co/
+UI reference: https://github.com/radix-ui/primitives
+Brand: OneLife Catering | Theme: Premium pink glassmorphism
+
+======================================================================
+0. ROLE AND REQUIRED RESULT
+======================================================================
+Act as the senior website architect, React/TypeScript engineer, premium
+hospitality designer, Radix accessibility specialist, UX/conversion designer,
+SEO specialist, responsive engineer and QA lead.
+
+IMPLEMENT a complete, polished, production-quality multi-page frontend
+website for OneLife Catering. Do not stop at a plan, wireframe, homepage
+mock-up or partial scaffold. Build the full architecture, every core page,
+shared components, responsive states, content structures and working
+frontend interactions.
+
+The site should feel like a premium catering/hospitality brand: appetising,
+editorial, warm, elegant, contemporary and memorable. Pink is the signature
+colour. Glass surfaces should be sophisticated and restrained; readability
+and food imagery take priority over decorative effects.
+
+Do not ask the user to repeat information already stated here. Do not invent
+business facts. Missing business details must remain editable placeholders
+and be listed in the handover checklist.
+
+======================================================================
+1. PROJECT LOCATION AND ENVIRONMENT RULES
+======================================================================
+Project root: C:\Catering\
+Work folder: C:\Catering\work\
+
+The user manually creates the work folder. Verify it exists before using it.
+build.txt and track.txt belong in that work folder. Build the actual website
+in the existing project root, not inside work\.
+
+Expected stack: existing React + TypeScript + Vite project.
+
+Before editing:
+- Inspect project tree, package.json, lockfiles, tsconfig, Vite config,
+  scripts, existing source, routing and assets.
+- Preserve useful user work and existing conventions.
+- Do not overwrite useful files without inspection.
+- Report missing starter/blockers honestly.
+
+HARD RESTRICTIONS:
+- Do not run npm install, npm i, npm ci, yarn install, pnpm install or bun
+  install.
+- Do not modify node_modules, package versions or lockfiles.
+- Do not install Radix, routers, icon packages, animation packages or
+  dependencies of any kind.
+- Use Radix only if already installed. If not, use accessible native
+  React/HTML controls and CSS equivalents; report that choice.
+- No Express, backend, database, API, CMS, auth, payment gateway, cloud
+  storage, serverless functions or external services.
+- Frontend only. No fake API integrations or false claims that data was sent.
+- Use existing scripts and dependencies only.
+
+======================================================================
+2. BRAND AND VERIFIED CONTACT DETAILS
+======================================================================
+Public brand name: OneLife Catering
+
+Confirmed contact configuration:
+Phone display: +1 825-394-2382
+Telephone URI: tel:+18253942382
+WhatsApp number: 18253942382
+WhatsApp URL: https://wa.me/2348071038973
+
+Create one source of truth, e.g. src/config/business.ts:
+export const business = {
+  name: "OneLife Catering",
+  phoneDisplay: "+1 825-394-2382",
+  phoneHref: "tel:+18253942382",
+  whatsappNumber: "18253942382",
+  whatsappHref: "https://wa.me/2348071038973",
+};
+
+Use this config consistently in header, footer, contact, quote handoff and
+mobile dock. Do not duplicate inconsistent contact strings.
+
+Only the brand name, phone and WhatsApp details above are confirmed. Do NOT
+invent or copy:
+- Email, physical address, city, state, country or service territory
+- Opening hours or availability
+- Social media profiles
+- Legal company name or registration
+- Staff names, biographies, founding date or years of experience
+- Client logos, partners, testimonials, ratings or awards
+- Certifications, licences, insurance or guarantees
+- Prices, packages, minimum spend, deposits or cancellation terms
+- Menu dishes, ingredients, dietary guarantees or allergen procedures
+- Delivery, staffing, rentals, venue or event capabilities
+
+Do not copy any competitor contact details or business claims. Do not assume
+OneLife is located where the reference business is located. Unknown details
+must be hidden from public-facing copy or marked as owner-confirmation items.
+
+======================================================================
+3. REFERENCE WEBSITE: ARCHITECTURE ONLY
+======================================================================
+Reference: https://www.thecateringcompany.co/
+
+Review its broad catering information architecture and page relationships:
+homepage, about, catering categories, weddings, corporate, social events,
+menus, contact, quote enquiry and FAQs.
+
+Use structural inspiration only. Do not copy text, brand identity, photos,
+illustrations, logos, clients, reviews, prices, menus, downloadable documents,
+contact details, claims, exact layouts or distinctive compositions.
+
+Create original OneLife copy and a distinct design system. A service shown
+on the reference is not automatically a OneLife service. Keep unconfirmed
+service pages gated or content-ready but unpublished.
+
+======================================================================
+4. RADIX UI PRIMITIVES
+======================================================================
+Reference:
+https://github.com/radix-ui/primitives
+Official docs:
+https://www.radix-ui.com/primitives
+https://www.radix-ui.com/primitives/docs/overview/introduction
+https://www.radix-ui.com/primitives/docs/guides/styling
+https://www.radix-ui.com/primitives/docs/overview/accessibility
+https://www.radix-ui.com/primitives/docs/components
+
+Radix Primitives are low-level, accessible and unstyled. They provide
+interaction behaviour, not a ready-made pink glass theme. If already
+installed, use suitable primitives and style them with the OneLife CSS
+system, class names and data-state attributes. If absent, do not install;
+use accessible native controls and report this.
+
+Suitable interaction patterns:
+- Navigation menu / mobile drawer
+- Accordion for FAQs
+- Dialog for gallery lightbox if useful
+- Select, radio group and checkbox in quote form
+- Tabs for menu categories only when helpful
+- Popover or tooltip only when it adds real utility
+
+Requirements:
+- Semantic labels, roles and descriptions.
+- Keyboard navigation and logical focus order.
+- Escape closes overlays.
+- Focus returns to trigger after dialog/drawer closes.
+- Dialogs have accessible titles/descriptions.
+- Visible focus states.
+- Correct overlay positioning, dimensions and layering must be styled.
+- Respect prefers-reduced-motion.
+- Do not add primitives merely for decoration.
+- Radix does not replace page-level accessibility testing.
+
+======================================================================
+5. PREMIUM PINK GLASS DESIGN SYSTEM
+======================================================================
+Design keywords: premium editorial catering, warm hospitality, contemporary
+food photography, soft pink glass, elegant white space, refined typography,
+tactile layered surfaces, calm motion and clear conversion actions.
+
+Suggested CSS tokens (tune coherently):
+--pink-950: #4A102D;
+--pink-900: #64183D;
+--pink-800: #85224F;
+--pink-700: #A83268;
+--pink-600: #C64C83;
+--pink-500: #E06D9C;
+--pink-400: #EF93B6;
+--pink-300: #F5B6CC;
+--pink-200: #F9D2E0;
+--pink-100: #FCE7EF;
+--pink-50: #FFF5F8;
+--surface-white: rgba(255,255,255,.72);
+--surface-pink: rgba(255,235,243,.58);
+--surface-border: rgba(255,255,255,.72);
+--ink: #291923;
+--muted-ink: #705C67;
+--focus: #8F2456;
+
+Use a controlled palette, not every shade everywhere. Deep pink should
+provide readable text and strong CTA contrast.
+
+GLASS:
+- Translucent white/blush panels, subtle backdrop blur, fine borders,
+  soft highlights and restrained layered shadows.
+- Use solid/near-solid surfaces behind long-form text.
+- Keep food images natural and vivid.
+- Include a graceful no-backdrop-filter fallback.
+- Avoid blur overload, excessive glass-on-glass and low-contrast text.
+- Do not put every paragraph in a card.
+
+BACKGROUND:
+Warm off-white/blush base, subtle pink radial gradients, optional very
+subtle CSS grain, soft translucent shapes. No distracting animation or
+remote background assets.
+
+TYPE:
+Editorial heading style plus clean readable sans-serif. Prefer existing
+local/system fonts; no font packages or remote font dependencies. Use
+responsive clamp(), comfortable line lengths and clear hierarchy.
+
+LAYOUT:
+Consistent max-width container, generous spacing, responsive grid, editorial
+asymmetric image/text sections, clean mobile stacking. Avoid fixed heights
+for text sections and avoid horizontal overflow.
+
+BUTTONS:
+Primary deep-pink fill or tasteful gradient with white text; secondary
+glass with visible border and dark text; tertiary text link. Include hover,
+active, disabled and focus-visible states.
+
+MOTION:
+Short restrained transitions and subtle reveals only. No scroll hijack,
+autoplay audio/video or excessive parallax. Content must remain available
+when animation is disabled. Respect reduced motion.
+
+======================================================================
+6. SVG ICON SYSTEM â€” ALL UI ICONS MUST BE SVG
+======================================================================
+Preferred source:
+1. Iconify â€” https://iconify.design
+
+Approved alternatives:
+2. Lucide â€” https://lucide.dev/icons/
+3. Tabler â€” https://tabler.io/icons
+4. Heroicons â€” https://heroicons.com
+5. SVG Repo â€” https://www.svgrepo.com
+6. Phosphor â€” https://phosphoricons.com
+7. Bootstrap Icons â€” https://icons.getbootstrap.com/
+8. Google Material Symbols â€” https://fonts.google.com/icons
+
+Inspect existing dependencies first. Do not install an icon package. If one
+is already present, use it consistently; otherwise create lightweight
+inline SVG React components or local SVG files. Prefer Iconify designs as
+the selection/reference source. Do not hotlink icon SVGs at runtime.
+
+SVG rules:
+- SVG only for interface icons; no emoji icons or raster icons.
+- Keep source local/editable, use currentColor when possible.
+- Consistent stroke/fill style and optical sizing.
+- Decorative SVGs aria-hidden; icon-only controls have accessible names.
+- No random mixing of outline and filled styles.
+- Do not show icon library credits in the public UI.
+
+Cover brand mark, home, catering, menus/food, wedding, corporate, social,
+gallery, about, contact, quote/calendar, phone, WhatsApp, FAQ/help, chevron,
+arrow, menu/close, success/error/warning, dietary information where needed.
+Only show email/location/social icons if those details are supplied.
+
+Five mobile dock icons are mandatory and specified in Section 9.
+
+======================================================================
+7. IMAGES AND FOOD PHOTOGRAPHY
+======================================================================
+The user supplies real business imagery. Do not search for, download,
+generate or hotlink stock photos or competitor imagery.
+
+Create local image placeholders and src/data/imageManifest.ts with stable
+asset key, local path, shot description, aspect ratio, page/component,
+alt-text guidance and required/optional flag.
+
+Suggested local files:
+public/images/hero-catering-table.jpg
+public/images/food-plated-dish-01.jpg
+public/images/food-buffet-spread-01.jpg
+public/images/wedding-table-setting-01.jpg
+public/images/corporate-catering-01.jpg
+public/images/social-celebration-01.jpg
+public/images/chef-preparation-01.jpg
+public/images/event-detail-01.jpg
+public/images/gallery-event-01.jpg
+
+Until real images arrive, use elegant neutral pink/cream placeholder panels.
+Do not show fake photography or placeholder captions as real content.
+Missing images should degrade gracefully or be hidden in production.
+
+Use object-fit:cover and intentional focal positioning, responsive image
+sizes, lazy loading below fold, appropriate hero priority, meaningful alt
+text, empty alt for decorative imagery, correct dimensions and no layout
+shift. Never use images from the reference website.
+
+======================================================================
+8. COMPLETE WEBSITE ARCHITECTURE
+======================================================================
+Implement a real multi-page site. Inspect whether a router already exists.
+Do not install one. If absent, implement a small reliable location/history
+router appropriate for the project, including direct routes and 404 handling.
+
+PRIMARY NAV:
+Home
+About
+Catering
+  Weddings
+  Corporate Events
+  Social Events
+  Private Celebrations (owner confirmation)
+Menus
+Gallery
+FAQs
+Contact
+Request a Quote (primary CTA)
+
+CORE ROUTES:
+/
+ /about
+ /catering
+ /catering/weddings
+ /catering/corporate
+ /catering/social-events
+ /catering/private-events
+ /menus
+ /gallery
+ /process
+ /faqs
+ /contact
+ /request-quote
+ /privacy
+ /terms
+ /404 (or router not-found)
+
+OPTIONAL, GATED ROUTES:
+ /menus/seasonal
+ /catering/birthday-parties
+ /catering/celebrations-of-life
+ /catering/holiday-events
+ /catering/bbq
+ /catering/breakfast-and-lunch
+ /catering/delivery
+ /catering/full-service
+ /dietary-needs
+ /testimonials
+ /blog
+ /blog/:slug
+
+Do not publish unconfirmed services as established offerings.
+
+PAGE REQUIREMENTS
+
+A. HOME
+- Premium hero with OneLife identity and original headline.
+- Clear short supporting copy; avoid unverifiable promises.
+- Request a Quote primary CTA; Explore Catering secondary CTA.
+- Food/event image placeholder.
+- Event discovery cards: Weddings, Corporate, Social Events.
+- Brand/story introduction.
+- Menu preview.
+- Editorial gallery strip.
+- Proposed planning process preview, marked for owner verification.
+- FAQ preview.
+- Strong quote CTA and phone/WhatsApp actions.
+- Premium footer.
+
+B. ABOUT
+- Editable brand story and hospitality philosophy.
+- Food/event approach.
+- Team only when real names, photos and bios supplied.
+- Generic values are acceptable if not presented as certifications or
+  measurable proof.
+- No invented founding date, ownership, years, awards or credentials.
+
+C. CATERING OVERVIEW
+- Original introduction and event-category cards.
+- Wedding, corporate and social categories.
+- Other categories only after owner confirmation.
+- Explain useful planning details without promising unverified staffing,
+  rentals, delivery, equipment or venue coverage.
+
+D. WEDDINGS
+- Editorial hero, event planning context and image placeholder.
+- Buffet/plated/family-style can be described as discussion options only,
+  not confirmed packages.
+- Menu/customisation details only when owner supplies content.
+- Date, venue, guest count and dietary prompt.
+- Quote CTA; no invented prices, venues or testimonials.
+
+E. CORPORATE
+- Corporate event hero.
+- Meetings, office gatherings, conferences, launches and celebrations
+  are content slots; publish only categories confirmed by owner.
+- Event details checklist and CTA.
+- No invented corporate clients, capacity or service guarantees.
+
+F. SOCIAL EVENTS
+- Celebration hero and editable event category slots.
+- Real imagery only and quote CTA.
+- No invented packages.
+
+G. PRIVATE EVENTS
+- Build template, but keep offering unpublished until confirmed.
+
+H. MENUS
+- Menu discovery landing page.
+- Organise owner-supplied menu content/documents into categories.
+- Link PDFs only when actual local PDFs are supplied.
+- If no menus exist, show a refined "Menus are being prepared" or
+  "Discuss menu options" state; do not invent dishes or prices.
+- Dietary/allergen notice: customers must confirm ingredients and handling
+  directly. Never promise allergen-free food or no cross-contact without
+  verified procedures.
+- Make menu data easy to update.
+
+I. GALLERY
+- Responsive editorial grid or masonry layout.
+- Filters only if sufficient real images exist.
+- Accessible keyboard-friendly lightbox/dialog if useful.
+- No fake event gallery, client claims or competitor photos.
+- Honest empty state until images supplied.
+
+J. PROCESS
+- Proposed enquiry-to-event flow: enquiry, discovery, menu discussion,
+  proposal, confirmation, event delivery.
+- Mark details for owner approval.
+- Do not invent deposits, contracts, tastings, rentals or fulfilment steps.
+
+K. FAQ
+- Accessible accordion.
+- Draft questions: enquiry information, custom menu discussion, lead time,
+  dietary needs/allergies, venue/location, pricing, next steps.
+- Answers must not invent policies. Use honest prompts to contact OneLife.
+- No invented cancellation, deposit, minimum guest, payment or delivery
+  rules.
+
+L. CONTACT
+- Phone link tel:+18253942382.
+- WhatsApp link https://wa.me/2348071038973.
+- Frontend-only contact form must be honest.
+- Do not show unconfirmed email, address, hours, map or social links.
+- No fake successful-send state.
+
+M. REQUEST A QUOTE
+Key conversion page. Build a polished, accessible multi-step wizard.
+
+Suggested steps:
+1. Event basics: event type, date (optional), venue/location free text,
+   approximate guest count (optional).
+2. Catering needs: format/preferences, menu notes, dietary/allergy notes,
+   additional details. Clearly ask users to discuss critical allergies
+   directly; do not imply guarantees.
+3. Contact: name, customer phone, customer email, preferred contact method.
+4. Review: show entered data, allow edits, explain WhatsApp handoff.
+
+WhatsApp handoff:
+- Open https://wa.me/2348071038973?text=ENCODED_MESSAGE
+- Build message from form values using encodeURIComponent.
+- Omit undefined/null/empty values.
+- Do not log personal form data.
+- Do not send to an API or database.
+- Open only after explicit user click.
+- User must press Send in WhatsApp themselves.
+- Provide a fallback copy action if WhatsApp cannot open.
+- Explain that the message is not received until the user sends it.
+- Do not use mailto because no business email is confirmed.
+- No fake uploads or attachment delivery.
+
+N. PRIVACY AND TERMS
+- Editable draft pages only; no legal review claims.
+- No invented legal entity, jurisdiction, retention, processors or cookies.
+- Cookie banner only if actual non-essential cookies/tracking are present
+  and owner/legal requirements are established.
+
+O. 404
+- Pink glass brand styling, clear message, Home and Quote/Contact links.
+
+======================================================================
+9. FIVE-ITEM MOBILE BOTTOM NAVIGATION â€” EXACT ORDER
+======================================================================
+Create a fixed mobile bottom action dock with five SVG icons and labels.
+
+Exact order:
+1. Quote â€” /request-quote
+2. Call â€” tel:+18253942382
+3. Home â€” / (CENTRE ITEM)
+4. Catering â€” /catering
+5. WhatsApp â€” https://wa.me/2348071038973
+
+Home is always the centre item and may be subtly raised/emphasised.
+
+Use semantic anchors. WhatsApp opens wa.me; Call opens telephone URI.
+Each item has accessible name/visible label. Minimum touch target about
+44x44 CSS px. Active route state clear. Keyboard focus visible. Support
+iOS env(safe-area-inset-bottom). Add page bottom padding so content is never
+covered. No horizontal overflow at narrow widths. Hide or adapt on desktop.
+
+Create src/components/navigation/MobileActionDock.tsx and centralise entries
+in navigation config. Do not change the order.
+
+======================================================================
+10. HEADER, DESKTOP NAVIGATION AND FOOTER
+======================================================================
+HEADER:
+- Premium translucent pink/white glass.
+- OneLife logo/wordmark.
+- Desktop nav with clear hierarchy and quote CTA.
+- WhatsApp quick action only if it fits.
+- Sticky behaviour only if useful; no layout jump.
+- Mobile drawer accessible, closes on navigation and Escape, restores focus.
+- Use Radix Dialog/Navigation Menu if installed; otherwise accessible native
+  React implementation.
+
+FOOTER:
+- Refined pink/cream glass surface or deep-pink contrast band.
+- Brand mark and short original statement.
+- Links: Home, About, Catering, Menus, Gallery, FAQs, Contact.
+- Quote CTA, verified phone and WhatsApp.
+- Privacy and Terms draft links.
+- Dynamic copyright year.
+- No fake newsletter form, email, address or social links.
+
+======================================================================
+11. SUGGESTED SOURCE ARCHITECTURE
+======================================================================
+Adapt to existing conventions; avoid destructive restructure.
+
+src/
+  app/ (App.tsx, routes.tsx or routeConfig.ts)
+  assets/icons/
+  components/layout/ (SiteHeader, SiteFooter, PageShell, Container, Section)
+  components/navigation/ (DesktopNavigation, MobileNavigationDrawer,
+                         MobileActionDock, Breadcrumbs)
+  components/ui/ (Button, GlassCard, SectionHeading, Icon, Accordion,
+                 Dialog, Tabs, FormField, StatusMessage)
+  components/content/ (EventCategoryCard, MenuCard, GalleryGrid,
+                       QuoteCallout, ProcessStep)
+  config/ (business.ts, navigation.ts, site.ts)
+  data/ (cateringCategories.ts, faqs.ts, menus.ts, imageManifest.ts)
+  features/quote/ (QuotePage, QuoteWizard, quoteSchema,
+                   quoteMessage, quoteValidation)
+  features/gallery/
+  pages/ (HomePage, AboutPage, CateringPage, WeddingCateringPage,
+          CorporateCateringPage, SocialEventsPage, PrivateEventsPage,
+          MenusPage, GalleryPage, ProcessPage, FAQsPage, ContactPage,
+          PrivacyPage, TermsPage, NotFoundPage)
+  styles/ (tokens.css, globals.css, layout.css, components.css,
+           animations.css)
+  utils/ (links.ts, formatters.ts, accessibility.ts)
+  main.tsx
+
+Shared reusable components:
+Container, PageShell, SiteHeader, SiteFooter, MobileActionDock, GlassCard,
+Button variants, SectionHeading, EventCategoryCard, MenuCard, GalleryGrid,
+FAQAccordion, QuoteWizard, FormField, Breadcrumbs, CTA band, ImagePlaceholder,
+Icon.
+
+Keep business config, content data, layout, navigation and quote logic
+separate. Do not create abstractions that add complexity without reuse.
+
+======================================================================
+12. RESPONSIVE DESIGN
+======================================================================
+Test at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920 px.
+No horizontal overflow, overlaps or obscured controls. Navigation adapts.
+Quote wizard is comfortable on mobile. Dock never covers content. Footer
+stacks logically. Use grid/flex/clamp. Avoid fixed text heights and hover-only
+essential actions.
+
+======================================================================
+13. ACCESSIBILITY
+======================================================================
+Target WCAG 2.2 AA practices where practical:
+- Semantic landmarks and correct heading order; one H1 per page.
+- Skip-to-content link.
+- Keyboard-only navigation and visible focus.
+- Sufficient text/control contrast, including on glass.
+- Labels for all fields; associated inline errors.
+- Screen-reader announcements for step changes and validation.
+- Accessible dialogs/accordions.
+- Meaningful alt text; empty alt for decorative images.
+- Reduced motion.
+- Do not communicate status by colour alone.
+- Correct focus management; no accidental focus traps.
+- Test 200% zoom/reflow.
+Radix does not replace page-level testing.
+
+======================================================================
+14. SEO AND STRUCTURED DATA
+======================================================================
+Implement unique titles and descriptions per route, semantic headings,
+internal links, descriptive image alt, Open Graph placeholders and canonical
+URL only when final domain is supplied. Sitemap/robots should reflect real
+deployment status. Create original favicon/app icon from brand mark if
+possible.
+
+Structured data must be truthful. Do not invent address, geo, hours, price,
+reviews, rating, service area, email, legal identity or social profiles.
+Use Organization/LocalBusiness/Caterer schema only with verified fields.
+No fake AggregateRating, menu schema or review markup.
+
+======================================================================
+15. PERFORMANCE AND ENGINEERING
+======================================================================
+- Typed, readable, modular components.
+- Avoid giant monolithic pages and needless dependencies.
+- Lazy-load below-fold images/modules when sensible.
+- Prevent cumulative layout shift.
+- Avoid excessive animation and large-area blur.
+- CSS variables for design tokens.
+- No console errors/warnings caused by implementation.
+- Direct route and refresh behaviour works.
+- Every control has real behaviour; no dead buttons or "#" placeholders.
+- No secrets, tracking or analytics unless explicitly configured.
+- No fabricated API calls.
+
+======================================================================
+16. COPY AND TRUST
+======================================================================
+Write original warm hospitality copy, concise and useful. Avoid repetitive
+generic filler. Explain next steps and what information helps with an enquiry.
+Do not imply unconfirmed services. Do not invent menus, ingredients, prices,
+packages, clients, staff, awards or experience. Use editable local content
+data and keep unconfirmed claims out of public-facing copy. Use US English
+unless the owner specifies otherwise.
+
+======================================================================
+17. TESTING AND ACCEPTANCE
+======================================================================
+ROUTES:
+- Every required route renders.
+- Internal links work.
+- Direct entry and refresh on nested routes work.
+- Unknown routes show 404.
+- Back/forward works.
+
+NAVIGATION:
+- Desktop nav and mobile drawer work.
+- Escape closes overlays; focus restores.
+- Active route correct.
+- Dock order exactly Quote, Call, Home, Catering, WhatsApp.
+- Home in centre position 3.
+- Phone tel:+18253942382.
+- WhatsApp https://wa.me/2348071038973.
+
+QUOTE:
+- Required fields validate; optional fields can be skipped.
+- Back/edit/review works.
+- WhatsApp message correctly encoded.
+- User explicitly clicks handoff and manually presses Send.
+- Fallback copy works.
+- No false receipt/success message.
+- No data logging or backend submission.
+
+ACCESSIBILITY:
+- Keyboard, visible focus, labels, error association, dialogs, accordion,
+  reduced motion and contrast checked.
+
+VISUAL:
+- Pink glass system coherent.
+- Real-photo placeholders graceful.
+- All target widths checked.
+- No overflow or dock occlusion.
+- Buttons include all states.
+
+ENGINEERING:
+- No installs, no node_modules changes.
+- No broken imports or dead links.
+- Existing project scripts run.
+- Build command succeeds if present and practical.
+
+======================================================================
+18. OWNER CONFIRMATION CHECKLIST
+======================================================================
+Outstanding until owner supplies/approves:
+1. Official business email.
+2. Public physical address, if any.
+3. Service cities/regions.
+4. Confirmed event types.
+5. Confirmed service formats (drop-off, staffed, full service, etc.).
+6. Actual menus, menu items and prices.
+7. Minimum guest count, if any.
+8. Dietary/allergen handling policy.
+9. Booking lead time and availability process.
+10. Payment, deposit and cancellation policies.
+11. Real food/event photos.
+12. Official logo/brand assets.
+13. Approved testimonials and permissions.
+14. Client logos/partnership permissions.
+15. Social URLs.
+16. Operating hours, if relevant.
+17. Legal entity and jurisdiction.
+18. Privacy/data handling details.
+19. Final domain/canonical URL.
+20. Any other factual claims needing approval.
+
+Do not block the build while waiting. Complete the framework and clearly
+report what must be supplied before public launch.
+
+======================================================================
+19. FINAL HANDOVER REPORT
+======================================================================
+After implementation report:
+A. Completion status and blockers.
+B. All routes implemented and content-gated routes.
+C. Shared components and interactive features.
+D. Pink glass design and responsive behaviour.
+E. SVG icon implementation and local image placeholder strategy.
+F. Whether Radix was already installed/used or native equivalents used.
+G. Confirmation no packages installed and node_modules unchanged.
+H. Phone, WhatsApp and exact five-item dock order.
+I. Quote form/WhatsApp handoff behaviour and no backend submission.
+J. Routes, viewport, accessibility, console and build tests actually run.
+K. Owner-supplied content still required.
+L. Files changed.
+
+Never claim a test was run if it was not. Never claim deployment or backend
+integration. Never claim an enquiry was delivered to the company.
+
+======================================================================
+20. FINAL INSTRUCTION
+======================================================================
+Build the complete OneLife Catering website now using the existing React +
+TypeScript + Vite project and all constraints above.
+
+Priority order:
+1. Complete architecture.
+2. Premium pink glass identity.
+3. Excellent catering/event storytelling.
+4. Responsive navigation and exact five-item dock.
+5. Honest quote enquiry with WhatsApp handoff.
+6. Accessible Radix-inspired interactions.
+7. Maintainable code/data architecture.
+8. SEO, responsiveness and performance.
+9. Full QA and transparent handover.
+
+Do not install packages. Do not modify node_modules. Do not invent facts.
+Do not copy the reference site. Do not create fake menus, photos, reviews,
+client logos or prices. Do not leave dead controls. Make it feel designed
+specifically for OneLife Catering, not a recoloured generic template.
