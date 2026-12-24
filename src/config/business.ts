@@ -1,4 +1,4 @@
-
+﻿
 
 export const business = {
   name: 'OneLife Catering',
@@ -13,18 +13,18 @@ export const business = {
   hours: null as string | null,
   serviceAreas: [] as string[],
   social: {
-    tiktok: 'https://www.tiktok.com/@V64digital',
+    tiktok: 'https://www.tiktok.com/@v64digital0',
     facebook: 'https://www.facebook.com/V64digital',
     youtube: 'https://www.youtube.com/@V64digital',
     
-    instagram: 'https://www.tiktok.com/@V64digital',
-    linkedin: 'https://www.tiktok.com/@V64digital',
-    x: 'https://www.tiktok.com/@V64digital',
-    pinterest: 'https://www.tiktok.com/@V64digital',
-    threads: 'https://www.tiktok.com/@V64digital',
-    telegram: 'https://www.tiktok.com/@V64digital',
-    reddit: 'https://www.tiktok.com/@V64digital',
-    snapchat: 'https://www.tiktok.com/@V64digital',
+    instagram: 'https://www.tiktok.com/@v64digital0',
+    linkedin: 'https://www.tiktok.com/@v64digital0',
+    x: 'https://www.tiktok.com/@v64digital0',
+    pinterest: 'https://www.tiktok.com/@v64digital0',
+    threads: 'https://www.tiktok.com/@v64digital0',
+    telegram: 'https://www.tiktok.com/@v64digital0',
+    reddit: 'https://www.tiktok.com/@v64digital0',
+    snapchat: 'https://www.tiktok.com/@v64digital0',
   },
 } as const;
 
@@ -37,3 +37,4 @@ export const developerConfig = {
 } as const;
 
 export type BusinessConfig = typeof business;
+
